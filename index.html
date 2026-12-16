@@ -217,7 +217,7 @@
         </div>
         <div class="row"><textarea id="sources-comment" aria-label="Commentaire sur les sources (facultatif)" placeholder="Commentaire sur les sources (facultatif) : ce qui manque, ce qui est hors sujet"></textarea></div>
         <p class="hint" style="margin:6px 0 10px">Une seule évaluation par question, pour l'ensemble des sources des trois réponses : elle porte sur les sources, pas sur les réponses.</p>
-        <details class="sources">
+        <details class="sources" open>
           <summary>Sources citées par les trois réponses</summary>
           <div id="source-groups"></div>
         </details>
@@ -229,7 +229,7 @@
 <div id="toast" role="status"></div>
 
 <script type="application/json" id="data">null</script>
-<script type="application/json" id="vault">{"version": 1, "title": "Comparaison de réponses", "repo": "rmelisson/label-srdt-data", "data_path": "data.json", "labels_path": "labels.json", "kdf": "PBKDF2-HMAC-SHA256", "iterations": 600000, "salt": "PmXrJYWc2Fd+Cmakr/rHGA==", "cipher": "AES-256-GCM", "iv": "ZWQfA+EaP7tqtQ0R", "ciphertext": "jZ5fi4vHTyiKNOTCi5W0ZwquaSVo7Lupl4ACgbkcofXXos00ogDo1PWg+yZvCG/BiZDp4IpCxhb8rD61BSmQhlYmhFI9BeTKEr7yoHunKQLSbYdDkS0mBmjv9/9WhX+oimQmLHsi7TFg/RXh1w=="}</script>
+<script type="application/json" id="vault">{"version": 1, "title": "Comparaison de réponses", "repo": "rmelisson/label-srdt-data", "data_path": "data.json", "labels_path": "labels.json", "kdf": "PBKDF2-HMAC-SHA256", "iterations": 600000, "salt": "LOW2KWYLfbgytwH9WZlrWg==", "cipher": "AES-256-GCM", "iv": "zaXnWYN64recwaf7", "ciphertext": "3BLfWli9PIDw6hVocvva49sBOTq87mmR9oYVlFYDdnTFOk882kpPXitBNNP0PtZY3EB18eBvQhtJ15V6+xfnXotTLrDd+7a01EFrKRZxRAFLcV1pdyUMbkcVJ1ovxLgGr+n9ZIiKAdab4SrQSA=="}</script>
 
 <script id="core">
 // --- core:start (pure functions, tested with Node: no DOM in here)
@@ -894,6 +894,7 @@ async function saveLabelsFile(api, path, sha, content, message) {
       if (a.sources && a.sources.length) {
         const d = document.createElement("details");
         d.className = "sources";
+        d.open = true;
         const sum = document.createElement("summary");
         sum.textContent = "Sources citées par cette réponse (" + a.sources.length + ")";
         d.append(sum, sourcesList(a.sources));
